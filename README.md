@@ -76,6 +76,8 @@ python backend/manage.py runserver 0.0.0.0:8003
 
 When services are not running in Compose, set `DB_HOST`, `DB_PORT`, and `REDIS_URL` in `backend/.env` for your local services.
 
+`requirements.txt` and `tests/requirements.txt` are hash-pinned lock files generated from `requirements.in` and `tests/requirements.in`. To change a dependency, edit the `.in` file and regenerate the lock with the `uv pip compile` command shown at the top of each lock file (regenerate `requirements.txt` first, because the test lock uses it as a constraint).
+
 ## API and development documentation
 
 - [Architecture](docs/architecture.md)
