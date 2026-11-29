@@ -1,5 +1,5 @@
 from http import HTTPStatus
-import random
+import secrets
 import string
 import datetime
 
@@ -15,7 +15,7 @@ short_url_router = Router(tags=["short-url"])
 def generate_short_url(length=6):
     char = string.ascii_letters + string.digits
     while True:
-        short_string = ''.join(random.choices(char, k=length))
+        short_string = ''.join(secrets.choice(char) for _ in range(length))
         if not Url.objects.filter(short_string=short_string).exists():
             return short_string
 

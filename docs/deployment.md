@@ -12,6 +12,8 @@ cp backend/.env.example backend/.env
 
 At minimum, set a unique `SECRET_KEY` and the correct `DEBUG`, `DJANGO_ALLOWED_HOSTS`, and `CORS_ALLOWED_ORIGIN_REGEXES` values. The template uses Compose service names for the database and Redis hosts.
 
+`DEBUG` is off unless it is set to `True` (or `1`). The template sets `DEBUG=True` for local development; remove it or set `DEBUG=False` anywhere else.
+
 The API test settings are separate. Copy `tests/.env.example` to `tests/.env` and provide a reachable `BASE_URL` plus the normal-user and administrator credentials used by the black-box tests.
 
 ## Compose workflow

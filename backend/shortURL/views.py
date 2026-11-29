@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.http import HttpResponse, HttpResponseRedirect
 from django.db.models import F
+from django.views.decorators.http import require_safe
 
 from .models import Url
 
@@ -66,6 +67,7 @@ def handle_visit_count(url: Url) -> None:
         logger.error(f'處理訪問次數時發生錯誤: {e}', exc_info=True)
         
 # 將短網址導向原網址的函式
+@require_safe
 def redirectShortUrl(request, short_string: str) -> HttpResponse:
     try:
         url = get_object_or_404(Url, short_string=short_string)

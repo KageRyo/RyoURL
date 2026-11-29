@@ -37,10 +37,7 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # 安全性警告: 請勿在公開環境中開啟 DEBUG！
-if os.getenv('DEBUG') == 'False':
-    DEBUG = False
-else:
-    DEBUG = True
+DEBUG = os.getenv('DEBUG', 'False').strip().lower() in ('true', '1')
 
 ALLOWED_HOSTS = [
     '.ngrok-free.app',

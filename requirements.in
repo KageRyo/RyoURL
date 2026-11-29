@@ -1,0 +1,21 @@
+# Django 和相關依賴
+Django==5.2.18
+django-ninja
+django-cors-headers
+django-redis
+djangorestframework-simplejwt
+
+# 工具
+python-dotenv
+requests
+
+# 監控與除錯
+# sentry-sdk 3.x 移除了 settings.py 使用的 send_default_pii 選項
+sentry-sdk<3
+django-silk
+
+# 圖片處理
+Pillow
+
+# 資料庫
+psycopg2-binary

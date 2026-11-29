@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadState();
     bindEvents();
     renderSession();
-    checkConnection();
+    void checkConnection();
 });
 
 function bindElements() {
@@ -75,7 +75,7 @@ function bindEvents() {
         state.apiBase = normalizeApiBase(els.apiBaseInput.value);
         saveState();
         showNotice("positive", "API 已更新", state.apiBase);
-        checkConnection();
+        void checkConnection();
     });
 
     els.closeNotice.addEventListener("click", hideNotice);
@@ -205,7 +205,7 @@ async function handleCreateUrl(event) {
         els.createResult.innerHTML = renderUrlDetails(data);
         showNotice("positive", "短網址已建立", data.short_url);
         if (isAuthenticated()) {
-            loadMyUrls();
+            await loadMyUrls();
         }
     });
 }
@@ -233,7 +233,7 @@ async function handleLogin(event) {
         setSession(data);
         els.loginForm.reset();
         showNotice("positive", "登入成功", data.username);
-        loadMyUrls();
+        await loadMyUrls();
     });
 }
 
@@ -250,7 +250,7 @@ async function handleRegister(event) {
         setSession(data);
         els.registerForm.reset();
         showNotice("positive", "註冊成功", data.username);
-        loadMyUrls();
+        await loadMyUrls();
     });
 }
 
@@ -284,7 +284,7 @@ async function handleCustomUrl(event) {
         });
         els.customUrlForm.reset();
         showNotice("positive", "自訂短網址已建立", data.short_url);
-        loadMyUrls();
+        await loadMyUrls();
     });
 }
 
@@ -353,7 +353,7 @@ async function handleMyUrlAction(event) {
             auth: true,
         });
         showNotice("positive", "已刪除", deleteValue);
-        loadMyUrls();
+        await loadMyUrls();
     }
 }
 
@@ -452,7 +452,7 @@ async function handleAdminAction(event) {
             query: { user_type: select.value },
         });
         showNotice("positive", "使用者已更新", updateUser);
-        loadAdminUsers();
+        await loadAdminUsers();
     }
 
     if (deleteUser) {
@@ -464,7 +464,7 @@ async function handleAdminAction(event) {
             auth: true,
         });
         showNotice("positive", "使用者已刪除", deleteUser);
-        loadAdminUsers();
+        await loadAdminUsers();
     }
 }
 

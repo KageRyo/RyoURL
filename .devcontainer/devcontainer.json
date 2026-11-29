@@ -14,7 +14,8 @@
     "ms-azuretools.vscode-docker"
   ],
   "forwardPorts": [8003, 6379],
-  "postCreateCommand": "pip install -r requirements.txt",
+  "remoteUser": "vscode",
+  "postCreateCommand": "pip install --require-hashes --only-binary :all: -r requirements.txt",
   "settings": {
     "python.pythonPath": "/usr/local/bin/python"
   },

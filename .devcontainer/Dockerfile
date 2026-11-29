@@ -5,7 +5,7 @@ ENV PYTHONUNBUFFERED 1
 WORKDIR /workspace
 
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install --require-hashes --only-binary :all: -r requirements.txt
 
 RUN apt-get update && apt-get install -y \
     git \
@@ -17,6 +17,10 @@ RUN apt-get update && apt-get install -y \
     net-tools \
     redis-tools
 
-COPY . .
+RUN groupadd --gid 1000 vscode \
+    && useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash vscode \
+    && chown vscode:vscode /workspace
+
+USER vscode
 
 CMD ["bash"]
